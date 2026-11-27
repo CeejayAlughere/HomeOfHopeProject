@@ -11,7 +11,8 @@ try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbName;charset=utf8", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
-    die(json_encode(["status" => "error", "message" => "Database connection failed."]));
+    header("Location: contact.php?error=1#contact-feedback", true, 303);
+    exit;
 }
 
 // ── Sanitize inputs ──────────────────────────────────────────
@@ -22,11 +23,13 @@ $message = htmlspecialchars(trim($_POST['message'] ?? ''));
 
 // ── Basic validation ─────────────────────────────────────────
 if (!$name || !$email || !$subject || !$message) {
-    die(json_encode(["status" => "error", "message" => "All fields are required."]));
+    header("Location: contact.php?error=1#contact-feedback", true, 303);
+    exit;
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    die(json_encode(["status" => "error", "message" => "Invalid email address."]));
+    header("Location: contact.php?error=1#contact-feedback", true, 303);
+    exit;
 }
 
 // ── Insert into DB ────────────────────────────────────────────
@@ -44,10 +47,11 @@ try {
     ]);
 
     // Redirect back with success flag
-    header("Location: contact.php?sent=1");
+    header("Location: contact.php?sent=1#contact-feedback", true, 303);
     exit;
 
 } catch (PDOException $e) {
-    die(json_encode(["status" => "error", "message" => "Failed to save message."]));
+    header("Location: contact.php?error=1#contact-feedback", true, 303);
+    exit;
 }
 ?>

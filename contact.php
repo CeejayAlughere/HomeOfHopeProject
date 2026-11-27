@@ -112,19 +112,18 @@
                 <img src="img/contact.jpg" alt="Image">
             </div>
 
-            <!-- Success / Error Messages -->
-            <?php if (isset($_GET['sent']) && $_GET['sent'] == '1'): ?>
-                <div class="alert alert-success text-center" role="alert">
-                    Thank you! Your message has been received. We will get back to you shortly.
-                </div>
-            <?php elseif (isset($_GET['error'])): ?>
-                <div class="alert alert-danger text-center" role="alert">
-                    Something went wrong. Please try again.
-                </div>
-            <?php endif; ?>
-
             <!-- Contact Form -->
             <div class="contact-form">
+                <!-- Success / Error Messages -->
+                <?php if (isset($_GET['sent']) && $_GET['sent'] == '1'): ?>
+                    <div id="contact-feedback" style="scroll-margin-top: 6rem" class="alert alert-success text-center" role="alert">
+                        Thank you! Your message has been received. We will get back to you shortly.
+                    </div>
+                <?php elseif (isset($_GET['error'])): ?>
+                    <div id="contact-feedback" style="scroll-margin-top: 6rem" class="alert alert-danger text-center" role="alert">
+                        Something went wrong. Please try again.
+                    </div>
+                <?php endif; ?>
                 <form action="connect.php" method="POST" name="sentMessage" id="contactForm">
                     <div class="control-group">
                         <label for="name">Full name</label>
