@@ -8,6 +8,7 @@ AdminAuth::requireLogin();
 $pdo = getDBConnection();
 
 // Get filter values
+$statusFilter = $_GET['status'] ?? '';
 $searchQuery = $_GET['search'] ?? '';
 
 // Build query
@@ -17,6 +18,11 @@ $query = 'SELECT donations.*, users.full_name AS member_full_name, users.sa_id A
           LEFT JOIN causes ON donations.cause_id = causes.id
           WHERE 1=1';
 $params = [];
+
+if (!empty($statusFilter)) {
+    $query .= ' AND donations.status = ?';
+    $params[] = $statusFilter;
+}
 
 if (!empty($searchQuery)) {
     $query .= ' AND (donations.name LIKE ? OR donations.email LIKE ? OR users.full_name LIKE ? OR users.sa_id LIKE ? OR causes.title LIKE ?)';
@@ -144,6 +150,13 @@ $totalAmount = array_sum(array_column($donations, 'amount'));
                                         value="<?php echo htmlspecialchars($searchQuery); ?>"
                                     >
                                 </div>
+                                <!-- <div class="col-md-3">
+                                    <select name="status" class="form-select">
+                                        <option value="">All Status</option>
+                                        <option value="pending" <?php echo $statusFilter === 'pending' ? 'selected' : ''; ?>>Pending</option>
+                                        <option value="verified" <?php echo $statusFilter === 'verified' ? 'selected' : ''; ?>>Verified</option>
+                                    </select>
+                                </div> -->
                                 <div class="col-md-5">
                                     <button type="submit" class="btn btn-primary">
                                         <i class="fas fa-search"></i> Filter
@@ -167,6 +180,7 @@ $totalAmount = array_sum(array_column($donations, 'amount'));
                                             <th>Email</th>
                                             <th>Cause</th>
                                             <th>Amount</th>
+                                            <th>Status</th>
                                             <th>Date</th>
                                             <th>Notes</th>
                                             <th>Actions</th>
@@ -181,6 +195,7 @@ $totalAmount = array_sum(array_column($donations, 'amount'));
                                                 <td><?php echo htmlspecialchars($donation['email']); ?></td>
                                                 <td><?php echo htmlspecialchars($donation['cause_title'] ?: 'General / Unassigned'); ?></td>
                                                 <td><strong><?php echo formatCurrency($donation['amount']); ?></strong></td>
+                                                <td><?php echo getStatusBadge($donation['status']); ?></td>
                                                 <td><?php echo formatDateShort($donation['donated_at']); ?></td>
                                                 <td><?php echo !empty($donation['notes']) ? '<i class="fas fa-sticky-note text-warning"></i>' : '-'; ?></td>
                                                 <td>
@@ -247,6 +262,14 @@ $totalAmount = array_sum(array_column($donations, 'amount'));
                         </div>
 
                         <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="editStatus" name="status" required>
+                                <option value="pending">Pending</option>
+                                <option value="verified">Verified</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
                             <label class="form-label">Notes</label>
                             <textarea class="form-control" id="editNotes" name="notes" rows="3"></textarea>
                         </div>
@@ -269,6 +292,7 @@ $totalAmount = array_sum(array_column($donations, 'amount'));
             document.getElementById('editEmail').value = donation.email;
             document.getElementById('editCauseId').value = donation.cause_id || '';
             document.getElementById('editAmount').value = donation.amount;
+            document.getElementById('editStatus').value = donation.status;
             document.getElementById('editNotes').value = donation.notes || '';
         }
     </script>
