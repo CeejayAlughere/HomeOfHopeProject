@@ -54,7 +54,8 @@
 
     
     // Main carousel
-    $(".carousel .owl-carousel").owlCarousel({
+    var hero = $(".carousel .owl-carousel");
+    hero.owlCarousel({
         autoplay: true,
         animateOut: 'fadeOut',
         animateIn: 'fadeIn',
@@ -63,6 +64,7 @@
         dots: false,
         loop: true,
         nav : true,
+        navElement: 'button type="button"',
         navText : [
             '<i class="fa fa-angle-left" aria-hidden="true"></i>',
             '<i class="fa fa-angle-right" aria-hidden="true"></i>'
@@ -70,6 +72,20 @@
     });
     
     
+    if (hero.length) {
+        hero.find('.owl-prev').attr('aria-label', 'Previous slide');
+        hero.find('.owl-next').attr('aria-label', 'Next slide');
+        var playing = true;
+        $('.carousel-playback').prop('hidden', false).on('click', function () {
+            playing = !playing;
+            var carousel = hero.data('owl.carousel');
+            carousel.options.autoplay = playing;
+            carousel.settings.autoplay = playing;
+            hero.trigger(playing ? 'play.owl.autoplay' : 'stop.owl.autoplay');
+            $(this).text(playing ? 'Pause slideshow' : 'Resume slideshow');
+        });
+    }
+
     // Modal Video
     $(document).ready(function () {
         var $videoSrc;

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Home Of Hope</title>
+    <title>Our Services | Home Of Hope</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <!-- Favicon -->
@@ -43,10 +43,8 @@
                 <div class="col-md-4">
                     <div class="top-bar-right">
                         <div class="social">
-                            <a href=""><i class="fab fa-twitter"></i></a>
-                            <a href="https://www.facebook.com/SiyazigabisaHomeOfHope/"><i class="fab fa-facebook-f"></i></a>
-                            <a href=""><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://www.instagram.com/siyazigabisa/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/SiyazigabisaHomeOfHope/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/siyazigabisa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -59,21 +57,21 @@
     <div class="navbar navbar-expand-lg bg-dark navbar-dark">
         <div class="container-fluid">
             <a href="index.php" class="navbar-brand">Home Of Hope</a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <button type="button" class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false" data-toggle="collapse" data-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                 <div class="navbar-nav ml-auto">
-                    <a href="index.php" class="nav-item nav-link active">Home</a>
+                    <a href="index.php" class="nav-item nav-link">Home</a>
                     <a href="about.php" class="nav-item nav-link">About</a>
                     <a href="causes.php" class="nav-item nav-link">Causes</a>
                     <a href="event.php" class="nav-item nav-link">Events</a>
                     <a href="blog.php" class="nav-item nav-link">Blog</a>
                     <div class="nav-item dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                        <a href="#" class="nav-link dropdown-toggle active" data-toggle="dropdown">Pages</a>
                         <div class="dropdown-menu">
-                            <a href="service.php" class="dropdown-item">Our Services</a>
+                            <a href="service.php" class="dropdown-item active" aria-current="page">Our Services</a>
                             <a href="donate.php" class="dropdown-item">Donate Now</a>
                             <a href="volunteer.php" class="dropdown-item">Become A Volunteer</a>
                         </div>
@@ -195,11 +193,8 @@
                         <p><i class="fa fa-phone-alt"></i>084 212 4937</p>
                         <p><i class="fa fa-envelope"></i>info@homeofhope.com</p>
                         <div class="footer-social">
-                            <a class="btn btn-custom" href="#"><i class="fab fa-twitter"></i></a>
-                            <a class="btn btn-custom" href="https://www.facebook.com/SiyazigabisaHomeOfHope/"><i class="fab fa-facebook-f"></i></a>
-                            <a class="btn btn-custom" href="#"><i class="fab fa-youtube"></i></a>
-                            <a class="btn btn-custom" href="https://www.instagram.com/siyazigabisa/"><i class="fab fa-instagram"></i></a>
-                            <a class="btn btn-custom" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-custom" href="https://www.facebook.com/SiyazigabisaHomeOfHope/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-custom" href="https://www.instagram.com/siyazigabisa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -209,7 +204,7 @@
                         <a href="about.php">About Us</a>
                         <a href="contact.php">Contact Us</a>
                         <a href="causes.php">Popular Causes</a>
-                        <a href="event.php">Upcoming Events</a>
+                        <a href="event.php">Events</a>
                         <a href="blog.php">Latest Blog</a>
                     </div>
                 </div>
@@ -220,20 +215,19 @@
                         <a href="privacy.php">Privacy policy</a>
                         <a href="cookies.php">Cookies</a>
                         <a href="help.php">Help</a>
-                        <a href="fqa.php">FQAs</a>
+                        <a href="fqa.php">FAQs</a>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="footer-newsletter">
+                    <div class="footer-newsletter" id="newsletter">
                         <h2>Subscribe to Our Monthly Newsletter</h2>
 
-                        <?php if (isset($_GET['subscribed'])): ?>
-                            <p style="color: #28a745; font-weight: 600;">Thanks for subscribing!</p>
-                        <?php endif; ?>
+                        <?php require __DIR__ . '/includes/newsletter_feedback.php'; ?>
 
                         <form action="newsletter_handler.php" method="POST">
+                            <input type="hidden" name="return_page" value="service.php" />
                             <input class="form-control"
-                                name="newsletter_email"
+                                name="newsletter_email" aria-label="Newsletter email address"
                                 type="email"
                                 placeholder="Enter your email address..."
                                 required />

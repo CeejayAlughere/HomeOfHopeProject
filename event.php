@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Home Of Hope</title>
+    <title>Events | Home Of Hope</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <!-- Favicon -->
@@ -43,10 +43,8 @@
                 <div class="col-md-4">
                     <div class="top-bar-right">
                         <div class="social">
-                            <a href=""><i class="fab fa-twitter"></i></a>
-                            <a href="https://www.facebook.com/SiyazigabisaHomeOfHope/"><i class="fab fa-facebook-f"></i></a>
-                            <a href=""><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://www.instagram.com/siyazigabisa/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/SiyazigabisaHomeOfHope/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/siyazigabisa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -59,16 +57,16 @@
     <div class="navbar navbar-expand-lg bg-dark navbar-dark">
         <div class="container-fluid">
             <a href="index.php" class="navbar-brand">Home Of Hope</a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <button type="button" class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false" data-toggle="collapse" data-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                 <div class="navbar-nav ml-auto">
-                    <a href="index.php" class="nav-item nav-link active">Home</a>
+                    <a href="index.php" class="nav-item nav-link">Home</a>
                     <a href="about.php" class="nav-item nav-link">About</a>
                     <a href="causes.php" class="nav-item nav-link">Causes</a>
-                    <a href="event.php" class="nav-item nav-link">Events</a>
+                    <a href="event.php" class="nav-item nav-link active" aria-current="page">Events</a>
                     <a href="blog.php" class="nav-item nav-link">Blog</a>
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
@@ -91,7 +89,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <h2>Upcoming Events</h2>
+                    <h2>Events</h2>
                 </div>
                 <div class="col-12">
                     <a href="index.php">Home</a>
@@ -107,8 +105,8 @@
     <div class="event">
         <div class="container">
             <div class="section-header text-center">
-                <p>Upcoming Events</p>
-                <h2>Come together and be part of the change</h2>
+                <p>No upcoming events are listed.</p>
+                <h2>Past events</h2>
             </div>
             <div class="row">
                 <div class="col-lg-6">
@@ -116,18 +114,17 @@
                         <img src="img/event-1.jpg" alt="Image">
                         <div class="event-content">
                             <div class="event-meta">
-                                <p><i class="fa fa-calendar-alt"></i>21-July-26</p>
+                                <p><i class="fa fa-calendar-alt"></i>21 July 2026</p>
                                 <p><i class="far fa-clock"></i>08:00 - 10:00</p>
                                 <p><i class="fa fa-map-marker-alt"></i>Thembisa</p>
                             </div>
                             <div class="event-text">
                                 <h3>Community Food Drive</h3>
                                 <p>
-                                    Join us as we collect and distribute food parcels to
+                                    A community food collection for
                                     vulnerable families in Thembisa. Every donation of
                                     non-perishable food items makes a real difference.
                                 </p>
-                                <a class="btn btn-custom" href="volunteer.php">Join Now</a>
                             </div>
                         </div>
                     </div>
@@ -137,18 +134,17 @@
                         <img src="img/event-2.jpg" alt="Image">
                         <div class="event-content">
                             <div class="event-meta">
-                                <p><i class="fa fa-calendar-alt"></i>01-Jan-26</p>
+                                <p><i class="fa fa-calendar-alt"></i>1 January 2026</p>
                                 <p><i class="far fa-clock"></i>09:00 - 12:00</p>
                                 <p><i class="fa fa-map-marker-alt"></i>Thembisa</p>
                             </div>
                             <div class="event-text">
                                 <h3>New Year Outreach Programme</h3>
                                 <p>
-                                    Start the new year by giving back. We will be visiting
-                                    local shelters and distributing care packages to
+                                    An outreach programme supporting
+                                    local shelters and providing care packages for
                                     individuals and families starting the year in hardship.
                                 </p>
-                                <a class="btn btn-custom" href="volunteer.php">Join Now</a>
                             </div>
                         </div>
                     </div>
@@ -158,7 +154,7 @@
                         <img src="img/event-1.jpg" alt="Image">
                         <div class="event-content">
                             <div class="event-meta">
-                                <p><i class="fa fa-calendar-alt"></i>01-April-26</p>
+                                <p><i class="fa fa-calendar-alt"></i>1 April 2026</p>
                                 <p><i class="far fa-clock"></i>11:00 - 15:00</p>
                                 <p><i class="fa fa-map-marker-alt"></i>Thembisa</p>
                             </div>
@@ -169,7 +165,6 @@
                                     career guidance designed to equip the youth of Thembisa
                                     with practical skills for a better future.
                                 </p>
-                                <a class="btn btn-custom" href="volunteer.php">Join Now</a>
                             </div>
                         </div>
                     </div>
@@ -179,23 +174,23 @@
                         <img src="img/event-2.jpg" alt="Image">
                         <div class="event-content">
                             <div class="event-meta">
-                                <p><i class="fa fa-calendar-alt"></i>04-May-26</p>
+                                <p><i class="fa fa-calendar-alt"></i>4 May 2026</p>
                                 <p><i class="far fa-clock"></i>09:00 - 12:00</p>
                                 <p><i class="fa fa-map-marker-alt"></i>Thembisa</p>
                             </div>
                             <div class="event-text">
                                 <h3>Winter Blanket & Clothing Drive</h3>
                                 <p>
-                                    As winter approaches, help us collect warm clothing,
+                                    A seasonal drive to collect warm clothing,
                                     blankets and essentials for homeless individuals and
                                     struggling families across our community.
                                 </p>
-                                <a class="btn btn-custom" href="volunteer.php">Join Now</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="text-center"><a class="btn btn-custom" href="volunteer.php">Volunteer with us</a></div>
         </div>
     </div>
     <!-- Event End -->
@@ -212,11 +207,8 @@
                         <p><i class="fa fa-phone-alt"></i>084 212 4937</p>
                         <p><i class="fa fa-envelope"></i>info@homeofhope.com</p>
                         <div class="footer-social">
-                            <a class="btn btn-custom" href="#"><i class="fab fa-twitter"></i></a>
-                            <a class="btn btn-custom" href="https://www.facebook.com/SiyazigabisaHomeOfHope/"><i class="fab fa-facebook-f"></i></a>
-                            <a class="btn btn-custom" href="#"><i class="fab fa-youtube"></i></a>
-                            <a class="btn btn-custom" href="https://www.instagram.com/siyazigabisa/"><i class="fab fa-instagram"></i></a>
-                            <a class="btn btn-custom" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-custom" href="https://www.facebook.com/SiyazigabisaHomeOfHope/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-custom" href="https://www.instagram.com/siyazigabisa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -226,7 +218,7 @@
                         <a href="about.php">About Us</a>
                         <a href="contact.php">Contact Us</a>
                         <a href="causes.php">Popular Causes</a>
-                        <a href="event.php">Upcoming Events</a>
+                        <a href="event.php">Events</a>
                         <a href="blog.php">Latest Blog</a>
                     </div>
                 </div>
@@ -237,20 +229,19 @@
                         <a href="privacy.php">Privacy policy</a>
                         <a href="cookies.php">Cookies</a>
                         <a href="help.php">Help</a>
-                        <a href="fqa.php">FQAs</a>
+                        <a href="fqa.php">FAQs</a>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="footer-newsletter">
+                    <div class="footer-newsletter" id="newsletter">
                         <h2>Subscribe to Our Monthly Newsletter</h2>
 
-                        <?php if (isset($_GET['subscribed'])): ?>
-                            <p style="color: #28a745; font-weight: 600;">Thanks for subscribing!</p>
-                        <?php endif; ?>
+                        <?php require __DIR__ . '/includes/newsletter_feedback.php'; ?>
 
                         <form action="newsletter_handler.php" method="POST">
+                            <input type="hidden" name="return_page" value="event.php" />
                             <input class="form-control"
-                                name="newsletter_email"
+                                name="newsletter_email" aria-label="Newsletter email address"
                                 type="email"
                                 placeholder="Enter your email address..."
                                 required />

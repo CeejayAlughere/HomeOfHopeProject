@@ -1,47 +1,9 @@
-<?php
-// ── Newsletter handler ────────────────────────────────────────
-if (isset($_POST['newsletter_email'])) {
-    $host   = "localhost";
-    $dbName = "homeofhope";
-    $dbUser = "root";
-    $dbPass = "";
-
-    try {
-        $pdo = new PDO("mysql:host=$host;dbname=$dbName;charset=utf8", $dbUser, $dbPass);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
-        $email = htmlspecialchars(trim($_POST['newsletter_email']));
-
-        if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $check = $pdo->prepare("SELECT id FROM newsletter_subscribers WHERE email = :email");
-            $check->execute([':email' => $email]);
-
-            if ($check->rowCount() == 0) {
-                $stmt = $pdo->prepare("INSERT INTO newsletter_subscribers (email, subscribed_at) VALUES (:email, NOW())");
-                $stmt->execute([':email' => $email]);
-            }
-        }
-    } catch (PDOException $e) {
-        // silently fail, stay on page
-    }
-
-    header("Location: contact.php?subscribed=1");
-    exit;
-}
-?>
-
-<?php if (isset($_GET['sent'])): ?>
-    <div class="alert alert-success text-center">
-        Thank you! Your message has been received.
-    </div>
-<?php endif; ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Home Of Hope</title>
+    <title>Contact | Home Of Hope</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <!-- Favicon -->
@@ -81,10 +43,8 @@ if (isset($_POST['newsletter_email'])) {
                 <div class="col-md-4">
                     <div class="top-bar-right">
                         <div class="social">
-                            <a href=""><i class="fab fa-twitter"></i></a>
-                            <a href="https://www.facebook.com/SiyazigabisaHomeOfHope/"><i class="fab fa-facebook-f"></i></a>
-                            <a href=""><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://www.instagram.com/siyazigabisa/"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/SiyazigabisaHomeOfHope/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/siyazigabisa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -97,13 +57,13 @@ if (isset($_POST['newsletter_email'])) {
     <div class="navbar navbar-expand-lg bg-dark navbar-dark">
         <div class="container-fluid">
             <a href="index.php" class="navbar-brand">Home Of Hope</a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <button type="button" class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarCollapse" aria-expanded="false" data-toggle="collapse" data-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                 <div class="navbar-nav ml-auto">
-                    <a href="index.php" class="nav-item nav-link active">Home</a>
+                    <a href="index.php" class="nav-item nav-link">Home</a>
                     <a href="about.php" class="nav-item nav-link">About</a>
                     <a href="causes.php" class="nav-item nav-link">Causes</a>
                     <a href="event.php" class="nav-item nav-link">Events</a>
@@ -116,7 +76,7 @@ if (isset($_POST['newsletter_email'])) {
                             <a href="volunteer.php" class="dropdown-item">Become A Volunteer</a>
                         </div>
                     </div>
-                    <a href="contact.php" class="nav-item nav-link">Contact</a>
+                    <a href="contact.php" class="nav-item nav-link active" aria-current="page">Contact</a>
                 </div>
             </div>
         </div>
@@ -165,8 +125,9 @@ if (isset($_POST['newsletter_email'])) {
 
             <!-- Contact Form -->
             <div class="contact-form">
-                <form action="connect.php" method="POST" name="sentMessage" id="contactForm" novalidate="novalidate">
+                <form action="connect.php" method="POST" name="sentMessage" id="contactForm">
                     <div class="control-group">
+                        <label for="name">Full name</label>
                         <input type="text"
                             class="form-control"
                             id="name"
@@ -177,6 +138,7 @@ if (isset($_POST['newsletter_email'])) {
                         <p class="help-block text-danger"></p>
                     </div>
                     <div class="control-group">
+                        <label for="email">Email address</label>
                         <input type="email"
                             class="form-control"
                             id="email"
@@ -187,6 +149,7 @@ if (isset($_POST['newsletter_email'])) {
                         <p class="help-block text-danger"></p>
                     </div>
                     <div class="control-group">
+                        <label for="subject">Subject</label>
                         <input type="text"
                             class="form-control"
                             id="subject"
@@ -197,6 +160,7 @@ if (isset($_POST['newsletter_email'])) {
                         <p class="help-block text-danger"></p>
                     </div>
                     <div class="control-group">
+                        <label for="message">Message</label>
                         <textarea class="form-control"
                             id="message"
                             name="message"
@@ -227,11 +191,8 @@ if (isset($_POST['newsletter_email'])) {
                         <p><i class="fa fa-phone-alt"></i>084 212 4937</p>
                         <p><i class="fa fa-envelope"></i>info@homeofhope.com</p>
                         <div class="footer-social">
-                            <a class="btn btn-custom" href="#"><i class="fab fa-twitter"></i></a>
-                            <a class="btn btn-custom" href="https://www.facebook.com/SiyazigabisaHomeOfHope/"><i class="fab fa-facebook-f"></i></a>
-                            <a class="btn btn-custom" href="#"><i class="fab fa-youtube"></i></a>
-                            <a class="btn btn-custom" href="https://www.instagram.com/siyazigabisa/"><i class="fab fa-instagram"></i></a>
-                            <a class="btn btn-custom" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-custom" href="https://www.facebook.com/SiyazigabisaHomeOfHope/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-custom" href="https://www.instagram.com/siyazigabisa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -241,7 +202,7 @@ if (isset($_POST['newsletter_email'])) {
                         <a href="about.php">About Us</a>
                         <a href="contact.php">Contact Us</a>
                         <a href="causes.php">Popular Causes</a>
-                        <a href="event.php">Upcoming Events</a>
+                        <a href="event.php">Events</a>
                         <a href="blog.php">Latest Blog</a>
                     </div>
                 </div>
@@ -252,20 +213,19 @@ if (isset($_POST['newsletter_email'])) {
                         <a href="privacy.php">Privacy policy</a>
                         <a href="cookies.php">Cookies</a>
                         <a href="help.php">Help</a>
-                        <a href="fqa.php">FQAs</a>
+                        <a href="fqa.php">FAQs</a>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="footer-newsletter">
+                    <div class="footer-newsletter" id="newsletter">
                         <h2>Subscribe to Our Monthly Newsletter</h2>
 
-                        <?php if (isset($_GET['subscribed'])): ?>
-                            <p style="color: #28a745; font-weight: 600;">Thanks for subscribing!</p>
-                        <?php endif; ?>
+                        <?php require __DIR__ . '/includes/newsletter_feedback.php'; ?>
 
                         <form action="newsletter_handler.php" method="POST">
+                            <input type="hidden" name="return_page" value="contact.php" />
                             <input class="form-control"
-                                name="newsletter_email"
+                                name="newsletter_email" aria-label="Newsletter email address"
                                 type="email"
                                 placeholder="Enter your email address..."
                                 required />
