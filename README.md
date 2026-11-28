@@ -1,73 +1,54 @@
-# Home Of Hope Website
+# Home of Hope · Website and Android API
 
-A non-government organisation website for the Home Of Hope initiative, built with PHP, HTML, CSS, JavaScript, and MySQL.
+[![Website PHP Checks](https://github.com/CeejayAlughere/HomeOfHopeProject/actions/workflows/php-checks.yml/badge.svg?branch=main)](https://github.com/CeejayAlughere/HomeOfHopeProject/actions/workflows/php-checks.yml)
 
-## Overview
+Home of Hope is a PHP and MySQL website built for our XISD6329 team project for Siyazigabisa Home of Hope. Members can choose a fundraising cause, record a contribution in South African rand and see it in their donation history. A contribution recorded on the Android app appears in the same website admin dashboard. The project tracks contributions without moving money.
 
-This website provides information about the organization, its causes, events, services, blog, and ways to support through donations and volunteering.
+**[Watch the project demo](https://youtu.be/nTzSagurRYw)** · **[Explore the companion Android app](https://github.com/CeejayAlughere/HomeOfHopeApp)**
 
-## Key Features
+## My contribution
 
-- Responsive landing page and navigation
-- About, Causes, Events, Blog, and Service pages
-- Contact form with database storage
-- Donation form with database tracking
-- Volunteer signup and newsletter subscription
-- Privacy, terms, cookies, and FAQ pages
-- Uses `DB/homeofhope.sql` for database setup
+I connected the Android app to the website’s PHP API so members could use the same account on both platforms. I also worked on linking donations to individual causes. That lets a member see how much a fundraiser has raised and lets an administrator see which cause a donation supports.
 
-## Project Structure
+One case I tested was losing the connection during a donation. If the server has already saved it, a retry with the same request ID and donation details returns the original donation ID. The member can recover the result without recording a second contribution. [Donation endpoint](api/donate.php)
 
-- `index.php` — Home page
-- `about.php`, `causes.php`, `event.php`, `blog.php`, `service.php`, `contact.php`
-- `donate.php`, `volunteer.php`
-- `donate_handler.php`, `newsletter_handler.php`, `volunteer_handler.php`
-- `connect.php` — reusable database connection file
-- `css/style.css` — custom styles
-- `js/main.js` — page JavaScript
-- `lib/` — third-party assets and scripts
-- `img/` — image assets
-- `DB/homeofhope.sql` — database schema and initial data
+## Explore the project
 
-## Pre-Requirements
+- **Fundraising.** The website and Android API use one PHP query to total the donations linked to each active cause. Both display progress against the same fundraising goal. [Cause calculations](cause_repository.php) · [Android API endpoint](api/causes.php)
+- **Member accounts.** The website uses PHP sessions. The Android app signs in through the API and receives an expiring bearer token. Both use the same member records. [Website accounts](auth.php) · [API authentication](api/bootstrap.php)
+- **NGO administration.** Staff can review donations by cause, manage volunteer applications, read contact messages and export records as CSV. [Admin pages](admin/) · [CSV export](admin/handlers/export_csv.php)
+- **Community pages.** Visitors can browse events, volunteer, contact the organisation and subscribe to its newsletter. [Events](event.php) · [Volunteer form](volunteer.php) · [Contact form](contact.php)
 
-- PHP 7.4+ or compatible PHP runtime
-- MySQL / MariaDB
-- XAMPP local PHP development stack
-- Internet access for external CSS/JS libraries used in the page templates
+## Automated checks
 
-## Local Setup
+GitHub Actions runs on pushes and pull requests using PHP 8.2. It validates the Composer files, installs dependencies, checks every tracked PHP file for syntax errors and runs the Firebase claim tests. Those tests include expired tokens, unverified email addresses and tokens issued for a different project. [Workflow](.github/workflows/php-checks.yml) · [Test cases](tests/firebase_claims_test.php)
 
-1. Copy the project folder into your local web server document root, such as `C:\xampp\htdocs\HomeOfHopeProject`.
-2. Start Apache and MySQL from XAMPP.
-3. Import the database:
+## Run locally
 
-```sql
--- Using phpMyAdmin or MySQL CLI
-CREATE DATABASE homeofhope;
-USE homeofhope;
-SOURCE DB/homeofhope.sql;
-```
+<details>
+<summary>Set up a fresh local copy with XAMPP and Composer</summary>
 
-4. Update database credentials if needed:
-   - `connect.php`
-   - `donate_handler.php`
-   - `newsletter_handler.php`
-   - `volunteer_handler.php`
-   - other handlers that connect to MySQL
+Use Apache, PHP 8.2 with PDO MySQL, cURL, OpenSSL and mbstring, Composer 2, and MariaDB. Place the repository in the Apache document root under the name <code>HomeOfHopeProject</code>. On macOS with XAMPP, the document root is typically <code>/Applications/XAMPP/xamppfiles/htdocs</code>.
 
-5. Open the site in your browser:
+1. Start Apache and the database in XAMPP. From the project root, run `composer install`.
+2. Create an **empty** local database named `homeofhope`. In phpMyAdmin, select it and import [the base schema](DB/homeofhope.sql), then [the admin migration](DB/admin_migration.sql). These steps are for a new installation.
+3. From the project root, initialise the member table and donation fields using the project's PHP function. Use the PHP executable from your XAMPP installation if needed.
 
-```
-http://localhost/HomeOfHopeProject/index.php
-```
+   ```sh
+   php -r 'require "auth.php"; getPDO();'
+   ```
 
-## Notes
+4. In the same database, import [the causes migration](DB/causes_migration.sql), then [the Google accounts migration](DB/google_accounts.sql).
+5. For the Android donation endpoint, run the following SQL once on the fresh database. The endpoint expects a request ID column and a unique index per member that the bundled imports omit.
 
-- The contact form saves messages to the database.
-- Donation submissions are recorded in the `donations` table.
-- Newsletter signups are stored in `newsletter_subscribers`.
-- If external CSS or JS libraries are unavailable, consider downloading them locally or switching to newer CDN URLs.
+   ```sql
+   ALTER TABLE donations
+       ADD COLUMN client_request_id CHAR(36) NULL,
+       ADD UNIQUE KEY uq_donations_member_request (user_id, client_request_id);
+   ```
 
-- #  Demonstration link
-https://youtu.be/nTzSagurRYw?si=3KbYH4IJGE84doZ4 
+6. Open `http://localhost/HomeOfHopeProject/` and select **Causes** to see the seeded fundraisers. To check the API route separately, open `http://localhost/HomeOfHopeProject/api/health.php` and look for `"success": true`.
+
+The local defaults use the database name `homeofhope` on `localhost`. For a different database account, update the settings in [member authentication](auth.php), [admin configuration](admin/config.php) and the public form handlers you intend to use. Some page assets load from external services.
+
+</details>
